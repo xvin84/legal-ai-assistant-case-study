@@ -1,4 +1,4 @@
-# AI Legal Assistant — Architecture Case Study
+# AI Legal Assistant - Architecture Case Study
 
 **English** | [Русский](README.ru.md)
 
@@ -7,7 +7,7 @@
 > guides users through document-generating scenarios, takes payments, and runs a
 > web moderation panel.
 >
-> *This is an architecture write-up of a client project — not its source code.
+> *This is an architecture write-up of a client project - not its source code.
 > The client and brand are kept anonymous; prompts, knowledge-base content and
 > deployment specifics are omitted.*
 
@@ -17,10 +17,10 @@
   knowledge base (RAG) and citing the sources it used.
 - **Guided scenarios** walk a user through a structured Q&A tree and generate a
   ready-to-use **DOCX** document (claim, application, etc.) from the answers.
-- **One account across Telegram and Max** — profile, history, subscription and
+- **One account across Telegram and Max** - profile, history, subscription and
   limits are shared, linked by phone number.
 - **Payments & subscriptions**, usage limits, and escalation to a human lawyer.
-- **Web admin panel** — knowledge-base management, user moderation, statistics.
+- **Web admin panel** - knowledge-base management, user moderation, statistics.
 
 ## My role
 
@@ -65,7 +65,7 @@ flowchart TD
 
 ### Key decisions
 
-- **RAG over PostgreSQL + pgvector**, not a separate vector database — one datastore
+- **RAG over PostgreSQL + pgvector**, not a separate vector database - one datastore
   to run and back up. Article-level chunking keeps each retrieved passage
   self-contained; a tunable relevance threshold controls precision, and stronger
   hits are cited back to the user.
@@ -86,7 +86,7 @@ flowchart TD
 ## Reusable components (open-sourced)
 
 Three self-contained pieces were extracted from this project into clean,
-MIT-licensed libraries — the reusable engineering, with zero client data:
+MIT-licensed libraries - the reusable engineering, with zero client data:
 
 | Repo | What it is |
 | --- | --- |
